@@ -1,0 +1,43 @@
+{% extends 'layouts/base.html' %}{% block title %}Edit product — NOVA Store{% endblock %}{% block body %}<section
+        class="container form-page">
+        <div class="form-heading"><span class="eyebrow">STORE MANAGEMENT</span>
+                <h1>Edit <em>product.</em></h1>
+                <p>Update the details for {{ product.title }}.</p>
+        </div>
+        <form method="POST" enctype="multipart/form-data" class="edit-form">{% csrf_token %}<div class="row g-3">
+                        <div class="col-md-8"><label class="form-label">Product title</label><input class="form-control"
+                                        name="title" value="{{ product.title }}" required></div>
+                        <div class="col-md-4"><label class="form-label">Price (MMK)</label><input class="form-control"
+                                        type="number" name="price" value="{{ product.price }}" required></div>
+                        <div class="col-md-4"><label class="form-label">Quantity</label><input class="form-control"
+                                        type="number" name="qty" value="{{ product.qty }}" required></div>
+                        <div class="col-md-8">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" name="category">
+                                        <option value="">Choose category</option>
+                                                  {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if product.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+
+
+                                </select>
+                        </div>
+                        <div class="col-12">
+                                <label class="form-label">Product image</label>
+                                <input class="form-control" type="file" name="image" accept="image/*">
+                                {% if product.image %}
+                                <div class="current-image mt-3">
+                                        <img src="{{ products.image.url }}" alt="Current product image">
+                                        <span>Current image</span>
+                                </div>
+                                {% endif %}
+                        </div>
+
+                        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control"
+                                        name="description" rows="5">{{ product.description }}</textarea></div>
+                </div>
+                <div class="form-actions"><a href="{% url 'product_list' %}"
+                                class="btn btn-outline-secondary rounded-pill px-4">Cancel</a><button
+                                class="btn btn-dark rounded-pill px-5">Update product</button></div>
+        </form>
+</section>{% endblock %}

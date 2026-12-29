@@ -1,0 +1,13 @@
+{% extends 'layouts/base.html' %}{% block title %}Add category — NOVA Store{% endblock %}{% block body %}<section
+    class="container form-page narrow-form">
+    <div class="form-heading"><span class="eyebrow">STORE MANAGEMENT</span>
+        <h1>New <em>category.</em></h1>
+        <p>Create a category for your collection.</p>
+    </div>
+    <form method="POST" class="edit-form">{% csrf_token %}<label class="form-label">Category name</label><input
+            class="form-control" name="name" placeholder="e.g. Accessories" required>
+        <div class="form-actions"><a href="{% url 'category_list' %}"
+                class="btn btn-outline-secondary rounded-pill px-4">Cancel</a><button
+                class="btn btn-dark rounded-pill px-5">Save category</button></div>
+    </form>
+</section>{% endblock %}

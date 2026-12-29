@@ -1,0 +1,32 @@
+{% extends 'layouts/base.html' %}{% block title %}Add product — NOVA Store{% endblock %}{% block body %}<section
+        class="container form-page">
+        <div class="form-heading"><span class="eyebrow">STORE MANAGEMENT</span>
+                <h1>Add a <em>product.</em></h1>
+                <p>Fill in the details for your new product.</p>
+        </div>
+        <form method="POST" enctype="multipart/form-data" class="edit-form">{% csrf_token %}<div class="row g-3">
+                        <div class="col-md-8"><label class="form-label">Product title</label><input class="form-control"
+                                        name="title" required placeholder="e.g. Everyday backpack"></div>
+                        <div class="col-md-4"><label class="form-label">Price (MMK)</label><input class="form-control"
+                                        type="number" name="price" required></div>
+                        <div class="col-md-4"><label class="form-label">Quantity</label><input class="form-control"
+                                        type="number" name="qty" required></div>
+                        <div class="col-md-8"><label class="form-label">Category</label><select class="form-select"
+                                        name="category">
+                                        <option value="">Choose category</option>
+                                        {% for cat in categories %}
+                                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                                        {% endfor %}
+                                </select>
+                        </div>
+                        <div class="col-12"><label class="form-label">Product image</label><input class="form-control"
+                                        type="file" name="image" accept="image/*"></div>
+                        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control"
+                                        name="description" rows="5"
+                                        placeholder="Tell customers about this product..."></textarea></div>
+                </div>
+                <div class="form-actions"><a href="{% url 'product_list' %}"
+                                class="btn btn-outline-secondary rounded-pill px-4">Cancel</a><button
+                                class="btn btn-dark rounded-pill px-5">Save product</button></div>
+        </form>
+</section>{% endblock %}

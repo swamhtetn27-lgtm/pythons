@@ -1,0 +1,51 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Shopping bag — LUXE Store{% endblock %}
+{% block body %}
+<section class="shop-hero compact">
+    <div class="container">
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h1>Shopping <em>bag.</em></h1>
+        <p>Everything you've added, gathered in one place.</p>
+    </div>
+</section>
+<section class="container cart-section">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="cart-panel">
+                {% for product in products %}
+                <div class="cart-item">
+                    <div class="cart-thumb">
+                        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy">{% else %}<span>L</span>{% endif %}
+                    </div>
+                    <div class="flex-grow-1">
+                        <span class="product-category">{% if product.category %}{{ product.category.name }}{% else %}COLLECTION{% endif %}</span>
+                        <h3>{{ product.title }}</h3>
+                        <p class="mb-0">Selected item</p>
+                        <a class="remove-cart-link" href="{% url 'remove_from_cart' pk=product.id %}">Remove</a>
+                    </div>
+                    <strong>{{ product.price }} MMK</strong>
+                </div>
+                {% empty %}
+                <div class="empty-state py-5">
+                    <span>⌑</span>
+                    <h3>Your bag is waiting</h3>
+                    <p>Discover something you'll love and add it to your bag.</p>
+                    <a class="shop-filter-btn" href="{% url 'shop' %}">Explore shop</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <aside class="summary-panel">
+                <span class="eyebrow">ORDER SUMMARY</span>
+                <div class="summary-line"><span>Items subtotal</span><strong>{{ total_price }} MMK</strong></div>
+                <div class="summary-line"><span>Shipping</span><span>Calculated later</span></div>
+                <hr>
+                <div class="summary-line total-line"><span>Total</span><strong>{{ total_price }} MMK</strong></div>
+                <p class="summary-note">This is a shopping bag preview. Checkout is not enabled.</p>
+                <a href="{% url 'shop' %}" class="shop-filter-btn w-100">Continue shopping</a>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

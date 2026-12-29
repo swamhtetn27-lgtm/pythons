@@ -1,0 +1,6 @@
+{% extends 'layouts/base.html' %}{% block title %}Page not found — NOVA Store{% endblock %}{% block body %}<section
+    class="empty-state error-state"><span>404</span>
+    <h1>Page not <em>found.</em></h1>
+    <p>The page you're looking for may have moved.</p><a href="{% url 'index' %}"
+        class="btn btn-dark rounded-pill px-4">Back home</a>
+</section>{% endblock %}

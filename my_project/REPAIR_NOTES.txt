@@ -1,0 +1,31 @@
+LUXE / NOVA Django Store - Repair Notes
+========================================
+
+This repaired copy keeps the existing SQLite database, models, migrations,
+product/category CRUD views, login/register/OTP flow, and cart model.
+
+IMPORTANT SECURITY:
+- The uploaded settings.py contained a Gmail App Password and Django SECRET_KEY.
+- Revoke the exposed Google App Password in your Google Account and create a new one.
+- Do not commit real passwords or SECRET_KEY values to source control.
+
+Windows PowerShell (run once; then open a NEW terminal):
+    setx DJANGO_SECRET_KEY "replace-with-a-long-random-secret"
+    setx EMAIL_HOST_PASSWORD "your-new-google-app-password"
+
+EMAIL_HOST_USER and DEFAULT_FROM_EMAIL remain set to the project's existing sender.
+The Gmail account must have 2-Step Verification and a valid App Password.
+
+Run:
+    py -m pip install -r requirement.txt
+    py manage.py check
+    py manage.py runserver
+
+Notes:
+- MEDIA_ROOT points to this project's media/ folder.
+- DEBUG mode serves uploaded media through Django's development helper.
+- Django's runserver serves static files from STATICFILES_DIRS during development.
+- For production, configure a proper static/media web server and set DEBUG=False.
+- Contact page is still a presentation form only; no contact-email view existed in
+  the original backend, so no new mail workflow was invented.
+- Checkout is not implemented in the original project; cart remains a cart preview.

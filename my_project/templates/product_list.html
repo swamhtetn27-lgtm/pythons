@@ -1,0 +1,70 @@
+{% extends 'layouts/base.html' %}
+
+{% load humanize %}
+
+{% block title %}Manage products — NOVA Store{% endblock %}
+
+{% block body %}
+
+<section class="container admin-section">
+    <div class="admin-heading">
+        <div><span class="eyebrow">STORE MANAGEMENT</span>
+            <h1>Products <em>overview.</em></h1>
+            <p>Manage the products in your NOVA collection.</p>
+        </div>{% if perms.products.add_productmodel %}<a href="{% url 'product_create' %}"
+            class="btn btn-dark rounded-pill px-4">＋ Add product</a>{% endif %}
+    </div>
+    <div class="table-panel">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Added</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+               <tbody>
+  {% for product in products %}
+    <tr>
+      <td>{{ forloop.counter|ordinal }}</td>
+      <td>
+        <div class="table-product">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="">
+          {% else %}
+            <span class="table-placeholder">N/A</span>
+          {% endif %}
+          <strong>{{ product.title }}</strong>
+        </div>
+      </td>
+      <td>{{ product.price }} MMK</td>
+      <td>{{ product.category.name|default:'-' }}</td>
+      <td>{{ product.qty }}</td>
+      <td>{{ product.created_at|naturalday }}</td>
+      <td class="text-nowrap">
+        {% if perms.products.change_productmodel %}
+          <a class="table-action" href="{% url 'product_update' product.id %}">Edit</a>
+        {% endif %}
+        {% if perms.products.delete_productmodel %}
+          <a class="table-action danger" href="{% url 'product_delete' product.id %}" >Delete</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="7" class="text-center py-5">No products yet.</td>
+    </tr>
+  {% endfor %}
+</tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

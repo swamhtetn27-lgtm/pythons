@@ -1,0 +1,280 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block body %}
+
+<!-- HOME SLIDER -->
+<div id="homeSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+
+    <!-- SLIDE INDICATORS -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+        <!-- SLIDE 1 -->
+        <div class="carousel-item active">
+            <div class="home-slide"
+                style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600');">
+
+                <div class="slide-overlay"></div>
+
+                <div class="container slide-content">
+                    <span>NEW COLLECTION 2026</span>
+                    <h1>Discover Your<br>Own Style.</h1>
+                    <p>Find your perfect look with our latest collection.</p>
+                    <a href="{% url 'shop' %}" class="slide-btn">
+                        Shop Now →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="carousel-item">
+            <div class="home-slide"
+                style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600');">
+
+                <div class="slide-overlay"></div>
+
+                <div class="container slide-content">
+                    <span>TIMELESS FASHION</span>
+                    <h1>Be Unique.<br>Be Yourself.</h1>
+                    <p>Explore beautiful pieces for your everyday life.</p>
+                    <a href="{% url 'shop' %}" class="slide-btn">
+                        Explore More →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="carousel-item">
+            <div class="home-slide"
+                style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600');">
+
+                <div class="slide-overlay"></div>
+
+                <div class="container slide-content">
+                    <span>PREMIUM COLLECTION</span>
+                    <h1>Simple Looks.<br>Big Impact.</h1>
+                    <p>Upgrade your wardrobe with timeless fashion.</p>
+                    <a href="{% url 'shop' %}" class="slide-btn">
+                        Shop Collection →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LEFT ARROW -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <!-- RIGHT ARROW -->
+    <button class="carousel-control-next" type="button" data-bs-target="#homeSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+
+<!-- HERO SECTION -->
+<section class="luxe-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <p class="hero-label">NEW COLLECTION 2026</p>
+
+                <h1 class="hero-title">
+                    Discover Your
+                    <span>Own Style.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore our latest collection.
+                    Find products that match your lifestyle.
+                </p>
+
+                <a href="{% url 'shop' %}" class="luxe-btn">
+                    Shop Now <span>→</span>
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200" class="hero-image"
+                    alt="Fashion Store">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="feature-story">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <!-- IMAGE -->
+            <div class="col-lg-6">
+                <div class="feature-story-image">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000"
+                        alt="Fashion Collection">
+                </div>
+            </div>
+
+        
+            <div class="col-lg-6">
+                <div class="feature-story-content">
+
+                    <span class="story-label">
+                        OUR PHILOSOPHY
+                    </span>
+
+                    <h2>
+                        Style That
+                        <span>Speaks</span>
+                        For You.
+                    </h2>
+
+                    <p>
+                        Discover a collection designed for your
+                        everyday lifestyle. We believe that great
+                        style comes from simplicity, quality and
+                        confidence.
+                    </p>
+
+                    <a href="{% url 'shop' %}" class="story-btn">
+                        Explore Collection →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="features-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <div class="feature-icon">♧</div>
+                    <h5>Free Shipping</h5>
+                    <p>Free delivery on selected orders</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <div class="feature-icon">◇</div>
+                    <h5>Premium Quality</h5>
+                    <p>Carefully selected products</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <div class="feature-icon">♡</div>
+                    <h5>Easy Shopping</h5>
+                    <p>Enjoy a simple shopping experience</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h5>Secure Payment</h5>
+                    <p>Shop with confidence</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="luxe-products-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="hero-label">OUR COLLECTION</p>
+                <h2>Featured Products</h2>
+                <p>Discover our latest products.</p>
+            </div>
+
+            <a href="{% url 'shop' %}" class="view-all">
+                View All →
+            </a>
+        </div>
+
+
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+            {% for product in products %}
+
+            <div class="col">
+                <div class="luxe-product-card">
+
+                    <div class="product-image-box">
+
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                        {% else %}
+                        <div class="home-image-placeholder" aria-label="No product image available">
+                            <span>LUXE.</span>
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>{{ product.title }}</h5>
+
+                        <p class="product-description">
+                            {{ product.description}}
+                        </p>
+
+                        <div class="product-bottom">
+                            <span class="product-price">
+                                {{ product.price }}
+                            </span>
+
+                            <a href="{% url 'add_to_cart' pk=product.id %}" class="add-cart-btn">
+                                Add to Cart +
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+                <div class="empty-products">
+                    <h4>No Products Yet</h4>
+                    <p>Add products from your admin or product management page.</p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

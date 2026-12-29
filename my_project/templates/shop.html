@@ -1,0 +1,99 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block title %}Shop — LUXE Store{% endblock %}
+{% block body %}
+<section class="shop-hero">
+    <div class="container">
+        <span class="eyebrow">THE LUXE COLLECTION</span>
+        <h1>Shop <em>all.</em></h1>
+        <p>Explore the collection and find your next favorite.</p>
+    </div>
+</section>
+
+<section class="container shop-section">
+    <form method="get" class="shop-filter row g-3 align-items-center">
+        <div class="col-lg-6">
+            <label class="visually-hidden" for="shopSearch">Search products</label>
+            <div class="shop-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="shopSearch" type="search" name="search" value="{{ search }}" placeholder="Search products, categories..." aria-label="Search products">
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <label class="visually-hidden" for="shopCategory">Choose category</label>
+            <select id="shopCategory" class="form-select shop-select" name="category">
+                <option value="">All categories</option>
+                {% for cat in category %}
+                <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-lg-2 d-grid">
+            <button class="shop-filter-btn" type="submit">Apply filters →</button>
+        </div>
+    </form>
+
+    <div class="shop-heading">
+        <div>
+            <span class="eyebrow">OUR PRODUCTS</span>
+            <h2>Discover <em>everything.</em></h2>
+            <p class="shop-result-count mb-0">Showing curated products</p>
+        </div>
+        <span class="shop-count">LUXE / SHOP</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        {% for product in shop %}
+        <div class="col">
+            <article class="nova-product-card">
+                <a class="nova-product-image" href="{% url 'shop' %}" aria-label="{{ product.title }}">
+                    <span class="nova-product-tag">SELECTED</span>
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy">
+                    {% else %}
+                    <div class="nova-placeholder"><span>LUXE.</span></div>
+                    {% endif %}
+                    <span class="image-overlay">LUXE COLLECTION ↗</span>
+                </a>
+                <div class="nova-product-info">
+                    <span class="nova-category">{% if product.category %}{{ product.category.name }}{% else %}COLLECTION{% endif %}</span>
+                    <h3>{{ product.title }}</h3>
+                    <p class="nova-description">{{ product.description|truncatechars:85 }}</p>
+                    <div class="nova-product-bottom">
+                        <strong>{{ product.price }} <small>MMK</small></strong>
+                        <a class="nova-add-btn" href="{% url 'add_to_cart' pk=product.id %}" aria-label="Add {{ product.title }} to cart">+</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="nova-empty">
+                <span>⌕</span>
+                <h3>No products found</h3>
+                <p>Try another search or category.</p>
+                <a class="shop-filter-btn" href="{% url 'shop' %}">Clear filters</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if shop.has_other_pages %}
+    <nav class="nova-pagination" aria-label="Shop pagination">
+        <ul class="pagination justify-content-center">
+            {% if shop.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ shop.previous_page_number }}&category={{ selected_category|urlencode }}&search={{ search|urlencode }}">Previous</a></li>
+            {% endif %}
+            {% for page_num in shop.paginator.page_range %}
+            <li class="page-item {% if shop.number == page_num %}active{% endif %}">
+                <a class="page-link" href="?page={{ page_num }}&category={{ selected_category|urlencode }}&search={{ search|urlencode }}" {% if shop.number == page_num %}aria-current="page"{% endif %}>{{ page_num }}</a>
+            </li>
+            {% endfor %}
+            {% if shop.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ shop.next_page_number }}&category={{ selected_category|urlencode }}&search={{ search|urlencode }}">Next →</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}
